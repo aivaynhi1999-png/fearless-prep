@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fearless Prep — LoL Fearless Draft scouting for Cloud9 coaches</title>
+<meta name="description" content="Opponent draft tendencies by series game under Fearless Draft, role pools, what-if lines, a live fearless draft board with recommendations, and a one-click pre-match brief.">
+<link rel="stylesheet" href="styles.css"><link rel="icon" href="data:,"><script type="module" src="src/app.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">FP</span><div><h1>Fearless Prep</h1><p class="tag">LoL Fearless Draft scouting &amp; draft management for coaching staff</p></div></div>
+  <p id="data-status" class="note">Loading data…</p>
+  <nav class="tabs" aria-label="Views">
+    <button class="tab active" data-tab="overview" aria-controls="overview">Overview</button>
+    <button class="tab" data-tab="scout" aria-controls="scout">Opponent scout</button>
+    <button class="tab" data-tab="roles" aria-controls="roles">Roles &amp; what-if</button>
+    <button class="tab" data-tab="board" aria-controls="board">Live draft board</button>
+    <button class="tab" data-tab="brief" aria-controls="brief">Pre-match brief</button>
+  </nav>
+</header>
+<main id="main">
+
+<section id="overview" class="view active">
+  <h2>From spreadsheet chaos to one coach screen</h2>
+  <p class="lead">Under <strong>Fearless Draft</strong>, every champion picked in an earlier game of a series is locked for both teams afterwards. The champion pool shrinks from Game 1 to Game 5, so an opponent's habits change as the series goes on. Fearless Prep answers the two questions coaches ask before a series, always with the evidence:</p>
+  <div class="cols">
+    <div class="bucket q">“What pick/ban tendencies repeat most often for this opponent?”</div>
+    <div class="bucket q">“How does the opponent's draft strategy shift in a Fearless Draft Game 3, 4, or 5 scenario?”</div>
+  </div>
+  <div id="kpis" class="kpis"></div>
+  <div class="cols">
+    <div class="bucket"><h3>Champion variety by series stage</h3><p class="note">Distinct champions picked across all teams, per series stage. More variety later in a series is the fingerprint of fearless.</p><div id="stage-chart" class="chart"></div></div>
+    <div class="bucket"><h3>Series length</h3><p class="note">How many games each series lasted.</p><div id="length-chart" class="chart"></div></div>
+  </div>
+  <h3>Coach workflow</h3>
+  <ol class="steps">
+    <li><strong>Opponent scout</strong> — tendencies by Game 1 / Game 2 / Game 3+, blue vs red side, ban ideas that respect fearless locks, Game 3+ counter-strategy.</li>
+    <li><strong>Roles &amp; what-if</strong> — each player's champion pool by role, pool pressure across the series, “what if this champion is denied”, and every past series against the opponent.</li>
+    <li><strong>Live draft board</strong> — run the series live with hard fearless locks, get a data-backed idea for every ban and pick, and watch a transparent win estimate update.</li>
+    <li><strong>Pre-match brief</strong> — export everything as one Markdown/JSON brief for the staff channel, or print it.</li>
+  </ol>
+  <p class="note" id="overview-quality"></p>
+</section>
+
+<section id="scout" class="view"><h2>Opponent scout</h2>
+<div class="row filters">
+  <label>Team <select id="team"></select></label>
+  <label>Only vs <select id="opponent"><option value="">Any opponent</option></select></label>
+  <label>Patch <select id="patch"><option value="">All patches</option></select></label>
+  <label>Our team <select id="our-team"></select></label>
+</div>
+<p id="sample" class="sample"></p>
+<ul id="insights" class="insights"></ul>
+<h3>Tendencies by series game</h3>
+<div class="cols" id="buckets"></div>
+<h3>Blue vs red side</h3>
+<p class="note" id="side-source"></p>
+<div class="cols" id="sides"></div>
+<ul id="side-notes" class="insights"></ul>
+<h3>Ban ideas (data-backed)</h3>
+<p class="note">Ranked by pick rate × win rate with that champion. Champions already locked by fearless in the live board's series are removed.</p>
+<div class="cols"><div class="bucket"><h4>All games</h4><ol id="bans-all"></ol></div><div class="bucket"><h4>Game 3+ only, fearless locks applied</h4><ol id="bans-late"></ol></div></div>
+<h3>Game 3+ counter-strategy</h3>
+<p class="note">Opponent = the team scouted above. Fearless locks come from the live board's series.</p>
+<ul id="counter" class="insights"></ul>
+<div class="cols" id="counter-cols"></div>
+</section>
+
+<section id="roles" class="view"><h2>Roles, pool pressure &amp; what-if</h2>
+<p class="note">Uses the same Team / Only vs / Patch filters as the Opponent scout.</p>
+<h3>Champion pool by role — <span id="roles-team"></span></h3>
+<p class="note" id="roles-source"></p>
+<div class="cols five" id="role-cards"></div>
+<h3>Fearless pool pressure by game number</h3>
+<p class="note" id="pool-note"></p>
+<div class="tablewrap" id="pool-table"></div>
+<h3>What if a key champion is denied?</h3>
+<div class="row"><label>Champion <select id="whatif-champ"></select></label><span class="note">“Denied” = banned or picked by the opponent, or locked by fearless. Bans by the team itself are listed separately.</span></div>
+<ul id="whatif" class="insights"></ul>
+<div class="cols" id="whatif-cols"></div>
+<h3>Past series</h3>
+<p id="h2h-summary" class="sample"></p>
+<div id="h2h" class="series-list"></div>
+</section>
+
+<section id="board" class="view"><h2>Live fearless draft board</h2>
+<div class="row">
+  <label>Team A <input id="team-a" value="Cloud9" maxlength="30" list="team-names"></label>
+  <label>Team B <input id="team-b" value="Team Liquid" maxlength="30" list="team-names"></label>
+  <datalist id="team-names"></datalist>
+  <label>Best of <select id="best-of"><option>3</option><option selected>5</option></select></label>
+  <button id="new-series">New series</button>
+</div>
+<div class="row"><button id="start-a">Start next game: A blue</button><button id="start-b">Start next game: B blue</button><button id="undo">Undo</button></div>
+<p id="turn" class="turn"></p>
+<div class="row"><input id="champ" list="champs" placeholder="Champion" autocomplete="off" aria-label="Champion"><datalist id="champs"></datalist><button id="lock">Lock in</button><button id="skip">Skip ban</button></div>
+<p id="error" class="error" role="alert"></p>
+<div class="cols"><div class="side blue bucket"><h3 id="blue-name">Blue</h3><p>Bans: <span id="blue-bans"></span></p><ol id="blue-picks"></ol></div>
+<div class="side red bucket"><h3 id="red-name">Red</h3><p>Bans: <span id="red-bans"></span></p><ol id="red-picks"></ol></div></div>
+<div class="bucket" id="reco"><h3 id="reco-title">Next-slot recommendation</h3><p id="reco-note" class="note">Start a game to get recommendations.</p><div id="reco-list" class="reco-list"></div></div>
+<div class="row"><button id="win-blue">Blue won</button><button id="win-red">Red won</button></div>
+<p id="score" class="sample"></p>
+<div id="winprob" class="bucket"><h3>In-draft win estimate</h3><p id="wp-main" class="sample">Start a game to see the estimate.</p><div id="wp-bar" class="wpbar" aria-hidden="true"><span id="wp-bar-blue"></span></div><ul id="wp-warn" class="insights"></ul><div id="wp-factors" class="tablewrap"></div><p id="wp-method" class="note"></p></div>
+<p class="note">Locked for the next game by fearless:</p><div id="locked" class="chips"></div>
+<pre id="series-md"></pre>
+</section>
+
+<section id="brief" class="view"><h2>Pre-match coaching brief</h2>
+<p class="note">One page for the staff: opponent tendencies, sides, ban ideas, Game 3+ counter-strategy, role pools for both teams, fearless pool pressure, what-if lines, head-to-head, plus the live series and win estimate if a draft is running.</p>
+<div class="row"><button id="export-brief">Download brief (Markdown)</button><button id="export-md">Download scouting report (Markdown)</button><button id="export-json">Download JSON</button><button id="copy-md">Copy brief</button><button id="print-brief">Print / save PDF</button><span id="export-status" class="note" role="status"></span></div>
+<article id="export-preview" class="brief-preview"></article>
+</section>
+</main>
+<footer>Fan-made coaching tool prototype. Not endorsed by Riot Games or Cloud9. Draft data: Leaguepedia (lol.fandom.com) public Cargo API; champion and player names only, no game artwork. MIT License.</footer>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "fearless-prep",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "LoL Fearless Draft scouting and live draft board for Cloud9 coaches (Cloud9 x JetBrains 2026, Category 2)",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "python3 -m http.server 8080",
+    "data": "python3 ../pipeline/fetch_leaguepedia.py && python3 ../pipeline/build_dataset.py && cp ../data/processed/games.json games.json"
+  }
+}
