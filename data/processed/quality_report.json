@@ -1,0 +1,76 @@
+{
+ "games": 358,
+ "series": 141,
+ "teams": {
+  "LYON": 96,
+  "Cloud9": 87,
+  "Team Liquid": 84,
+  "FlyQuest": 70,
+  "Sentinels": 66,
+  "Shopify Rebellion": 59,
+  "Disguised": 47,
+  "Dignitas": 41,
+  "Karmine Corp": 22,
+  "Bilibili Gaming": 19,
+  "Gen.G": 15,
+  "MVK Esports": 13,
+  "Invictus Gaming": 13,
+  "T1": 13,
+  "FURIA": 11,
+  "Top Esports": 10,
+  "LØS": 10,
+  "Movistar KOI": 8,
+  "Hanwha Life Esports": 7,
+  "Dplus Kia": 7,
+  "G2 Esports": 5,
+  "CTBC Flying Oyster": 5,
+  "Anyone's Legend": 4,
+  "Team Secret Whales": 4
+ },
+ "cloud9Games": 87,
+ "cloud9Series": 29,
+ "gameNumberCounts": {
+  "1": 141,
+  "2": 120,
+  "3": 70,
+  "4": 21,
+  "5": 6
+ },
+ "laterGamesInSeries": 217,
+ "laterGamesRepeatingEarlierPicks": 0,
+ "fearlessConsistent": true,
+ "dateRange": [
+  "2026-01-24 21:24:00",
+  "2026-11-14 23:18:00"
+ ],
+ "issues": [],
+ "sources": [
+  {
+   "file": "data/raw/lcs2026.json",
+   "where": "OverviewPage LIKE \"LCS/2026%\"",
+   "fetchedAt": "2026-12-19T07:56:46+0700",
+   "rows": 260
+  },
+  {
+   "file": "data/raw/worlds2026.json",
+   "where": "OverviewPage LIKE \"2026 Season World Championship%\"",
+   "fetchedAt": "2026-12-19T07:56:47+0700",
+   "rows": 98
+  }
+ ],
+ "roles": {
+  "order": [
+   "Top",
+   "Jungle",
+   "Mid",
+   "Bot",
+   "Support"
+  ],
+  "blaber_slot_1": 87
+ },
+ "sides": {
+  "exact": 358,
+  "team1_is_blue": 358,
+  "sidesFile": "data/raw/sides_matchschedulegame.json"
+ }
+}

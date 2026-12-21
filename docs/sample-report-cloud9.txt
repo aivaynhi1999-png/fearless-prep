@@ -1,0 +1,21 @@
+== Cloud9 ==
+- Cloud9 picked Ezreal in 15 of 87 games (17.2%); win rate with it 60%.
+- Cloud9 picked K'Sante in 13 of 87 games (14.9%); win rate with it 53.8%.
+- Cloud9 picked Corki in 12 of 87 games (13.8%); win rate with it 83.3%.
+- In Game 3+ (fearless pool shrunk, 29 games), Cloud9 leaned on Sejuani, Yunara, Alistar, which are not among its top Game 1 picks.
+- Opponents banned Ziggs against Cloud9 in 34/87 games (39.1%): the champion rivals fear most from them.
+Game 1: 29 games, win rate 72.4% | top picks: Ezreal 10/29, Gnar 6/29, Corki 6/29, K'Sante 6/29, Jarvan IV 5/29
+Game 2: 29 games, win rate 48.3% | top picks: Seraphine 6/29, Renekton 6/29, K'Sante 6/29, Ambessa 5/29, Annie 5/29
+Game 3+: 29 games, win rate 55.2% | top picks: Sejuani 6/29, Yunara 5/29, Gnar 4/29, Alistar 4/29, Orianna 4/29
+Ban ideas (all games):
+  - Cloud9 picked Corki in 12/87 games (13.8%) and won 10/12 (83.3%).
+  - Cloud9 picked Gnar in 11/87 games (12.6%) and won 10/11 (90.9%).
+  - Cloud9 picked Ezreal in 15/87 games (17.2%) and won 9/15 (60%).
+  - Cloud9 picked Jarvan IV in 11/87 games (12.6%) and won 8/11 (72.7%).
+  - Cloud9 picked Orianna in 11/87 games (12.6%) and won 8/11 (72.7%).
+Ban ideas (Game 3+):
+  - Cloud9 picked Gnar in 4/29 games (13.8%) and won 4/4 (100%).
+  - Cloud9 picked Sejuani in 6/29 games (20.7%) and won 4/6 (66.7%).
+  - Cloud9 picked Alistar in 4/29 games (13.8%) and won 3/4 (75%).
+  - Cloud9 picked Orianna in 4/29 games (13.8%) and won 3/4 (75%).
+  - Cloud9 picked Sylas in 4/29 games (13.8%) and won 3/4 (75%).
