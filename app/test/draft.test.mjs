@@ -36,6 +36,20 @@ test("hard fearless locks earlier picks for both teams, bans reset", () => {
   assert.equal(lockedFor(s, "TL").size, 10);
 });
 
+test("hard fearless rejects reusing a champion picked in an earlier game", () => {
+  const s = newSeries({ teamA: "C9", teamB: "TL", bestOf: 3, mode: "hard" });
+  startGame(s, "C9"); draftGame(s, 0); setWinner(s, "C9");
+  const earlierPick = currentGame(s).actions.find((a) => a.kind === "pick").champion;
+  startGame(s, "TL");
+  for (let i = 0; i < 6; i++) act(s, null);
+  const actionsBefore = currentGame(s).actions.length;
+  const rejected = act(s, earlierPick.toLowerCase());
+  assert.equal(rejected.ok, false);
+  assert.match(rejected.reason, /locked/);
+  assert.equal(currentGame(s).actions.length, actionsBefore);
+  assert.equal(act(s, "Fresh").ok, true);
+});
+
 test("soft fearless locks only the team's own earlier picks", () => {
   const s = newSeries({ teamA: "C9", teamB: "TL", mode: "soft" });
   startGame(s, "C9"); draftGame(s, 0); setWinner(s, "TL");

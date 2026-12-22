@@ -72,7 +72,7 @@ Normalized game record: \`gameId, seriesId, event, date, patch, gameNumber, team
 ## Run
 \`\`\`bash
 cd app
-npm test                        # 41 tests
+npm test                        # 42 tests
 python3 -m http.server 8080     # open http://localhost:8080  (tabs: #overview #scout #roles #board #brief)
 \`\`\`
 Opening \`index.html\` directly from disk will not load \`games.json\` (browser file rules); use the local server or the WebStorm built-in server.
@@ -86,7 +86,7 @@ python3 pipeline/scout_report.py Cloud9 --json                           # JSON
 Refresh data (optional, needs internet): \`cd app && npm run data\`.
 
 ## Tests
-\`cd app && npm test\` → **41/41 pass** (Node built-in test runner): 8 draft engine + 9 scouting + 9 side split / win estimate / counter-strategy / export + 15 new stage-3 tests (dataset validation, overview totals, role pools, pool pressure, what-if accounting, head-to-head, live recommendation legality and fearless handling, brief sections).
+\`cd app && npm test\` → **42/42 pass**, 0 failed, 0 skipped (Node built-in test runner): 9 draft engine + 9 scouting + 9 side split / win estimate / counter-strategy / export + 15 stage-3 tests (dataset validation, overview totals, role pools, pool pressure, what-if accounting, head-to-head, live recommendation legality and fearless handling, brief sections). The 9th draft-engine test, \`"hard fearless rejects reusing a champion picked in an earlier game"\`, was added with Junie in JetBrains AIR (see below).
 
 ## Data sources and licensing
 - Leaguepedia (lol.fandom.com) Cargo API: public, community-maintained match records. Attribute Leaguepedia.
@@ -94,12 +94,24 @@ Refresh data (optional, needs internet): \`cd app && npm run data\`.
 - Champion names from Riot Data Dragon (names only). Fan-made; not endorsed by Riot Games or Cloud9.
 - MIT License (\`LICENSE\`).
 
-## JetBrains tooling (to be completed truthfully)
-The hackathon requires at least one JetBrains tool. The free JetBrains trial codes are still pending by email. Once they arrive, the remaining UI polish, test runs and refactoring will be done in **WebStorm** (and optionally Junie / JetBrains AI Assistant), the project will be committed with its \`.idea\` folder, and the submission text will describe exactly which tool did what. Nothing here claims a JetBrains tool was used before that happens.
+## JetBrains tooling (verified 22/12/2026)
+The project was opened and worked on in **WebStorm 2026.3.2** (build \`WS-263.9005.87\`), activated with the JetBrains All Products Pack, together with **Junie in JetBrains AIR** on the JetBrains AI Ultimate plan.
+
+What Junie did: it was asked to inspect the existing test suite, add one concise unit test verifying that Fearless Draft prevents reusing a champion already locked earlier in the same series, and run the tests. In 38 seconds it added the unit test \`"hard fearless rejects reusing a champion picked in an earlier game"\` to \`app/test/draft.test.mjs\` (+14 lines). The test starts a hard-fearless series, finishes Game 1, starts Game 2, tries to pick (in lower case) a champion picked in Game 1, and checks that the action is rejected with a "locked" reason, that the draft is unchanged, and that a fresh champion is still accepted.
+
+Verification: the test suite was then run in the WebStorm built-in terminal with \`npm test\` in \`app/\`: **42/42 tests pass, 0 failed, 0 skipped**. The local IDE workspace folder \`.idea/\` is intentionally not committed (it is listed in \`.gitignore\`).
+
+| Junie ready in JetBrains AIR | Junie task result |
+|---|---|
+| ![Junie ready in JetBrains AIR](docs/jetbrains-evidence/02-junie-ready.png) | ![Junie task result: test added, 42 tests passed](docs/jetbrains-evidence/03-junie-task-result.png) |
+
+| WebStorm terminal: \`npm test\` 42/42 pass |
+|---|
+| ![WebStorm terminal showing 42/42 tests pass](docs/jetbrains-evidence/04-webstorm-terminal-tests.png) |
 
 ## Files
 - \`pipeline/\` data download, normalization, command-line reports
 - \`data/raw/\` cached API responses; \`data/processed/games.json\`, \`quality_report.json\`
 - \`app/\` static web app (\`index.html\`, \`styles.css\`, \`src/\`, \`test/\`, \`games.json\`)
-- \`docs/\` architecture, rules summary, build checklist, screenshots, sample reports and brief
+- \`docs/\` architecture, rules summary, build checklist, screenshots, sample reports and brief; \`docs/jetbrains-evidence/\` WebStorm / Junie evidence screenshots
 - \`DEVPOST_SUBMISSION_DRAFT.md\` ready-to-paste submission text and silent demo storyboard

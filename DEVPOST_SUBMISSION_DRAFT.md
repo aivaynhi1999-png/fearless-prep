@@ -8,10 +8,10 @@ Deadline: 13/01/2027 02:00 ICT. **Draft only — nothing has been submitted.**
 | Project name | Fearless Prep |
 | Elevator pitch (≤ 200 chars) | One coach screen for Fearless Draft: opponent pick/ban habits by series game, role pools, what-if lines, a live fearless draft board with recommendations, and a one-page pre-match brief. |
 | Category | Category 2 (LoL) |
-| Code repository | _[add public GitHub URL after push]_ |
-| Live demo | _[add GitHub Pages URL after push]_ |
+| Code repository | https://github.com/aivaynhi1999-png/fearless-prep |
+| Live demo | https://aivaynhi1999-png.github.io/fearless-prep/ |
 | Demo video | _[add public YouTube URL, ≤ 3 min, silent with on-screen captions]_ |
-| Built with | JavaScript (ES modules), HTML, CSS, Node.js test runner, Python 3 data pipeline, Leaguepedia Cargo API _[+ WebStorm / Junie once the trial is active — list only what was really used]_ |
+| Built with | JavaScript (ES modules), HTML, CSS, Node.js test runner, Python 3 data pipeline, Leaguepedia Cargo API, WebStorm 2026.3.2, Junie (JetBrains AIR, JetBrains AI Ultimate) |
 
 ---
 
@@ -37,7 +37,7 @@ Example of a real insight from the data (Cloud9 vs Team Liquid): Team Liquid lea
 - **Fearless draft engine:** tournament draft order, hard/soft/off fearless modes, undo, series winner, Markdown series summary.
 - **Transparent models:** win rates are shrunk toward 50% with 4 prior games; samples under 10 games are flagged; the win estimate shows each factor's contribution.
 - **UI:** plain HTML/CSS, responsive, no framework, no build step, no Riot artwork.
-- **JetBrains tools:** _[Fill in after the trial is active. Describe truthfully which tool was used and for what, e.g. "WebStorm: editing, running the Node test suite, local preview server, refactoring"; "Junie / AI Assistant: …" only if actually used. Commit the .idea / .junie folder as evidence.]_
+- **JetBrains tools:** **WebStorm 2026.3.2** (build \`WS-263.9005.87\`) was used to open the project, and the test suite was run in its built-in terminal. **Junie in JetBrains AIR** (JetBrains AI Ultimate) was asked to inspect the test suite, add a unit test for hard fearless champion locks across games of a series, and run the tests; in 38 seconds it added \`"hard fearless rejects reusing a champion picked in an earlier game"\` to \`app/test/draft.test.mjs\` (+14 lines). Evidence screenshots: \`docs/jetbrains-evidence/\`.
 
 ## Challenges we ran into
 - **Fearless correctness.** We verified that the data really follows hard fearless: of 217 later games in a series, 0 reused a champion picked earlier in the same series.
@@ -50,7 +50,7 @@ Example of a real insight from the data (Cloud9 vs Team Liquid): Team Liquid lea
 - Every figure in the app comes from the verified 358-game dataset; nothing is generated or imputed.
 - Both blueprint ideas of Category 2 are covered in one tool: automated macro/draft scouting and a modular draft organizer that enforces Fearless Draft rules.
 - The live board connects history to the moment of the draft: recommendations and ban ideas react to the fearless locks of the series in progress.
-- **41/41 automated tests pass**, including checks that every live recommendation is a legal champion and respects fearless locks.
+- **42/42 automated tests pass** (0 failed, 0 skipped), including checks that every live recommendation is a legal champion and respects fearless locks.
 
 ## What we learned
 - Fearless Draft makes "series stage" a first-class dimension: the same opponent drafts differently in Game 1 and Game 3+.
@@ -81,7 +81,7 @@ No live voice narration is needed. Record the screen (for example with OBS or th
 | 1:25–1:38 | Click recommendation cards to fill bans and picks | Next-slot ideas from the team's own history — used and locked champions are removed |
 | 1:38–1:46 | Finish Game 1, record Cloud9 won, start Game 2, try a champion picked in Game 1 | Fearless lock enforced: "… is locked for … (picked by … in game 1)." |
 | 1:46–1:54 | Show the win estimate and its factor table | Transparent win estimate: every factor shows its evidence. A coaching aid, not a guarantee. |
-| 1:54–2:00 | **Pre-match brief**, click Download brief (Markdown) | One-page pre-match brief: Markdown, JSON or PDF · 41/41 tests pass · Data: Leaguepedia |
+| 1:54–2:00 | **Pre-match brief**, click Download brief (Markdown) | One-page pre-match brief: Markdown, JSON or PDF · 42/42 tests pass · Data: Leaguepedia |
 
 Recording tips: 1920×1080 browser window, zoom 100%, hide bookmarks bar; move the mouse slowly; keep each caption on screen at least 3 seconds; captions in a plain sans-serif font on a semi-transparent dark box at the bottom.
 
@@ -91,11 +91,11 @@ Recording tips: 1920×1080 browser window, zoom 100%, hide bookmarks bar; move t
 Fearless Prep turns public pro draft records into coaching answers at the level of the series game. Games are grouped into Game 1, Game 2 and Game 3+, and each opponent is described by pick, ban and presence rates with sample sizes. Fearless locks are reconstructed from earlier games of the same series and removed from ban ideas and recommendations. Role pools use the role order of Leaguepedia pick and player lists. "What-if" lines compare the games where a champion was denied by the other side or by fearless with games where it was available. The live board enforces tournament draft order and hard fearless rules, and the win estimate is a transparent log-odds combination of blue-side base rate, team strength, series-stage record, head-to-head and drafted champions, with every rate shrunk toward 50% for small samples. This replaces spreadsheet tracking with one screen that accelerates pre-match preparation and supports the draft live.
 
 ## Text description — JetBrains tools used
-_[Complete after the trial: list each JetBrains tool and what it did. Do not list a tool that was not used.]_
+We used **WebStorm 2026.3.2** (build WS-263.9005.87) and **Junie**, the JetBrains AI coding agent running in **JetBrains AIR** with JetBrains AI Ultimate. Junie was given the task: inspect the existing test suite, add one concise unit test verifying that Fearless Draft prevents reusing a champion already locked in an earlier game of the same series, and run \`npm test\`. After 38 seconds Junie had added the unit test \`"hard fearless rejects reusing a champion picked in an earlier game"\` to \`app/test/draft.test.mjs\` (+14 lines). It checks that a champion picked in Game 1 is rejected (case-insensitively) when someone tries to pick it in Game 2 of a hard-fearless series, that the draft is left unchanged, and that a fresh champion is still accepted. We then ran \`cd app && npm test\` in the WebStorm built-in terminal: **42/42 tests pass, 0 failed, 0 skipped**. Screenshots of the Junie session and the terminal run are in \`docs/jetbrains-evidence/\` in the repository.
 
 ## Remaining before submission
-1. JetBrains trial code arrives → do real work in WebStorm (optionally Junie / AI Assistant), commit \`.idea\`.
-2. Push to a public GitHub repository with \`LICENSE\` at the root (needs approval before public posting).
-3. Enable GitHub Pages for the \`app/\` folder as the live demo link.
+1. ~~JetBrains tools~~ — done 22/12/2026: real work with WebStorm 2026.3.2 and Junie (JetBrains AIR), evidence in \`docs/jetbrains-evidence/\`.
+2. ~~Push to a public GitHub repository with \`LICENSE\` at the root~~ — done: https://github.com/aivaynhi1999-png/fearless-prep
+3. ~~GitHub Pages live demo~~ — live: https://aivaynhi1999-png.github.io/fearless-prep/
 4. Record the silent captioned demo video from the storyboard and upload it publicly to YouTube (needs approval).
 5. Paste the text above into Devpost, add repository, demo and video links, choose Category 2, and submit (needs approval).
